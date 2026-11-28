@@ -148,7 +148,7 @@ const diagramEdge = z.object({
   to: z.string(),
   label: z.string().optional()
 }).passthrough();
-const screenElement = z.record(z.unknown());
+const screenElement = z.record(z.string(), z.unknown());
 
 registerTool("figma_status", "Check MCP bridge status and the last known Figma plugin status.", {}, async () => {
   return {
@@ -212,11 +212,11 @@ const bridgeTools: ToolSpec[] = [
   { name: "figma_reparent_nodes", command: "reparent_nodes", description: "Move one or more nodes under a new parent.", inputSchema: { ...nodeSelector, parentId: z.string() } },
   { name: "figma_batch_rename_nodes", command: "batch_rename_nodes", description: "Batch rename nodes using regex/prefix/suffix/numbering.", inputSchema: { ...nodeSelector, pattern: z.string().optional(), replacement: z.string().optional(), prefix: z.string().optional(), suffix: z.string().optional(), numbered: z.boolean().optional(), start: z.number().optional(), regex: z.boolean().optional() }, screenTarget: "node" },
   { name: "figma_find_replace_text", command: "find_replace_text", description: "Find and replace text under a node or current page.", inputSchema: { nodeId: z.string().optional(), find: z.string(), replace: z.string().optional(), regex: z.boolean().optional() }, timeoutMs: 60000 },
-  { name: "figma_set_effects", command: "set_effects", description: "Set effects on one or more nodes.", inputSchema: { ...nodeSelector, effects: z.array(z.record(z.unknown())).optional() }, screenTarget: "node" },
+  { name: "figma_set_effects", command: "set_effects", description: "Set effects on one or more nodes.", inputSchema: { ...nodeSelector, effects: z.array(z.record(z.string(), z.unknown())).optional() }, screenTarget: "node" },
 
   { name: "figma_create_paint_style", command: "create_paint_style", description: "Create a local paint style.", inputSchema: { name: z.string(), color, fillColor: color, opacity: z.number().optional(), description: z.string().optional() } },
   { name: "figma_create_text_style", command: "create_text_style", description: "Create a local text style.", inputSchema: { name: z.string(), fontFamily: z.string().optional(), fontStyle: z.string().optional(), fontSize: z.number().optional(), lineHeight: z.number().optional(), description: z.string().optional() } },
-  { name: "figma_create_effect_style", command: "create_effect_style", description: "Create a local effect style.", inputSchema: { name: z.string(), effects: z.array(z.record(z.unknown())).optional(), description: z.string().optional() } },
+  { name: "figma_create_effect_style", command: "create_effect_style", description: "Create a local effect style.", inputSchema: { name: z.string(), effects: z.array(z.record(z.string(), z.unknown())).optional(), description: z.string().optional() } },
   { name: "figma_create_grid_style", command: "create_grid_style", description: "Create a local grid style.", inputSchema: { name: z.string(), pattern: z.string().optional(), sectionSize: z.number().optional(), color, alignment: z.string().optional(), gutterSize: z.number().optional(), offset: z.number().optional(), count: z.number().optional(), description: z.string().optional() } },
   { name: "figma_update_paint_style", command: "update_paint_style", description: "Update a local paint style.", inputSchema: { ...styleSelector, color, fillColor: color, opacity: z.number().optional() } },
   { name: "figma_delete_style", command: "delete_style", description: "Delete a local style.", inputSchema: styleSelector },
@@ -237,7 +237,7 @@ const bridgeTools: ToolSpec[] = [
   { name: "figma_create_component_set", command: "create_component_set", description: "Combine two or more local components into a component set.", inputSchema: { nodeIds: z.array(z.string()).min(2), name: z.string().optional() } },
   { name: "figma_swap_component", command: "swap_component", description: "Swap an instance to another component.", inputSchema: { nodeId: z.string().optional(), instanceId: z.string().optional(), componentId: z.string() } },
   { name: "figma_detach_instance", command: "detach_instance", description: "Detach an instance.", inputSchema: { nodeId: z.string().optional(), instanceId: z.string().optional() } },
-  { name: "figma_set_reactions", command: "set_reactions", description: "Set prototype reactions on a node.", inputSchema: { nodeId: z.string(), reactions: z.array(z.record(z.unknown())).optional() } },
+  { name: "figma_set_reactions", command: "set_reactions", description: "Set prototype reactions on a node.", inputSchema: { nodeId: z.string(), reactions: z.array(z.record(z.string(), z.unknown())).optional() } },
   { name: "figma_remove_reactions", command: "remove_reactions", description: "Remove prototype reactions from a node.", inputSchema: { nodeId: z.string() } },
 
   { name: "figma_get_screenshot", command: "get_screenshot", description: "Export one or more nodes as PNG, JPG, SVG, or PDF base64.", inputSchema: { ...nodeSelector, format: z.enum(["PNG", "JPG", "SVG", "PDF"]).optional(), scale: z.number().optional() }, screenTarget: "node", timeoutMs: 120000 },
